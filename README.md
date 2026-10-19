@@ -1,123 +1,569 @@
-# Corporate Credit Risk Screening & Financial Distress Prediction
-> **A Hybrid Credit Risk Architecture Combining Structural Merton Models with Machine Learning and Explainable AI (SHAP)**
+# Corporate Financial Distress Prediction
+## The Incremental Value of Market-Based Risk Indicators
+
+**Status:** Research in Progress  
+**Research Period:** October 2026  
+**Target Deliverable:** Reproducible Empirical Analysis & Working Paper  
+**Researcher:** Hyemin Park
 
 ---
 
-### Research Motivation
+## 1. Project Overview
 
-**Bridging Structural Credit Diagnostics and Dynamic Risk Architecture**
+This project investigates whether market-based risk indicators provide
+incremental predictive value beyond accounting fundamentals in forecasting
+corporate bankruptcy.
 
-While foundational multi-asset stress-testing frameworks establish an independent top-down validation layer for macroeconomic and systematic liquidity shocks, institutional capital deployment requires a granular, bottom-up exposure model at the corporate entity level. In cross-sectional alpha generation—such as the balance-sheet dynamics explored during the WorldQuant BRAIN International Quant Championship (IQC) 2026—statistical fundamental anomalies frequently mask underlying structural solvency risks and tail-event vulnerabilities. 
+Financial statements provide information about a firm's profitability,
+liquidity, leverage, and financial condition. However, accounting information
+is released periodically and may not immediately reflect changes in market
+expectations.
 
-Standard machine learning classifiers applied to corporate distress prediction often operate as opaque "black boxes," lacking theoretical grounding in capital structure dynamics and failing regulatory requirements for model interpretability (e.g., Basel III/IV frameworks). Conversely, traditional structural approaches like the Merton (1974) model offer explicit market-implied solvency metrics—such as Distance to Default ($DD$)—yet suffer from rigid assumptions when processing high-dimensional distress indicators.
+Market-based indicators, including stock returns, equity volatility, and
+market capitalization, may capture additional information about a firm's
+financial condition.
 
-To resolve this dichotomy, this project constructs a **Hybrid Corporate Credit Risk & Financial Distress Screening Engine**. By integrating Merton's structural option-pricing framework with gradient-boosted decision trees and Explainable AI (SHAP), this framework transforms raw corporate fundamental and market dynamics into calibrated Default Probabilities ($PD$) and Portfolio Expected Loss ($EL$).
+This study evaluates whether combining accounting and market information
+improves bankruptcy prediction and whether Merton's Distance to Default
+provides predictive information beyond conventional market indicators.
 
----
-
-### Objective
-
-* **Engineered Multi-Sourced Feature Pipeline:** Construct an ingestion pipeline integrating SEC EDGAR fundamental financials with equity market volatility to extract non-linear distress triggers.
-* **Structural Distance to Default Solver:** Implement a numerical optimization solver for the Merton (1974) model to reverse-engineer unobservable Asset Value ($V_A$) and Asset Volatility ($\sigma_A$).
-* **Hybrid Predictive Modeling:** Develop ensemble classifiers (LightGBM/XGBoost) and survival models to predict corporate distress, comparing performance against Altman Z-Score baselines.
-* **Interpretability & Anomaly-Free Stress Testing:** Apply SHAP attribution to decompose risk drivers and evaluate portfolio Expected Loss ($EL$) under macro credit regime shifts using Logit-based score transformations.
-* **Interactive Risk Engine & Scenario Simulator:** Build a Streamlit-based diagnostic interface incorporating macro credit stress tests (interest rate/equity shocks) and individual entity-level XAI diagnostics.
-
----
-
-### Architecture & Pipeline Overview
-
-* **Data Preprocessing & Feature Engineering:** Ingest fundamental ratios and SEC EDGAR financial data, generating 95 core liquidity/solvency features.
-* **Merton Structural Solver:** Reverse-engineer unobservable Asset Value ($V_A$) and Asset Volatility ($\sigma_A$) using numerical optimization (Nelder-Mead).
-* **Hybrid Feature Matrix:** Combine structural metrics ($DD$, Merton $PD$) with high-dimensional accounting ratios.
-* **Ensemble Credit Engine:** Train cost-sensitive LightGBM and XGBoost classifiers optimized for minority class recall.
-* **Institutional XAI Layer:** Generate SHAP Summary Plots and Waterfall Plots for local and global interpretability.
-* **Macro Stress-Testing Engine:** Simulate macroeconomic shocks (e.g., interest rate hikes, equity market drawdowns) on entity default risk using a Logit-based stress transformation.
-* **Portfolio Capital Allocation:** Quantify Expected Loss ($EL$) and required Capital Buffers for institutional risk management.
+The primary objective is not simply to maximize prediction accuracy,
+but to evaluate the incremental information content of different
+financial risk indicators.
 
 ---
 
-### Structural Merton Model Formulation
+## 2. Research Questions
 
-The Merton (1974) structural model views corporate equity as a European call option on total firm asset value $V_A$ with a strike price equal to the face value of debt $D$ maturing at time $T$. Since $V_A$ and asset volatility $\sigma_A$ are unobservable, they are reverse-engineered by solving the non-linear system of equations using numerical optimization:
+**RQ1.**
+Do market-based indicators improve corporate bankruptcy prediction
+beyond accounting fundamentals?
 
-$$E = V_A N(d_1) - D e^{-rT} N(d_2)$$
+**RQ2.**
+Does Merton's Distance to Default provide additional predictive
+information beyond conventional accounting and market indicators?
 
-$$\sigma_E = \left( \frac{V_A}{E} \right) N(d_1) \sigma_A$$
+**RQ3.**
+Do these improvements persist under point-in-time data constraints
+and out-of-sample evaluation?
+
+---
+
+## 3. Research Hypotheses
+
+### H1: Incremental Value of Market Information
+
+Market-based indicators provide incremental predictive value beyond
+accounting fundamentals in forecasting corporate bankruptcy.
+
+### H2: Incremental Value of Merton Distance to Default
+
+Merton's Distance to Default provides additional predictive information
+beyond conventional accounting and market indicators.
+
+### H3: Robustness Under Realistic Information Constraints
+
+Any incremental predictive improvements should be evaluated using
+only information publicly available at each prediction date.
+
+H3 is treated as a robustness and evaluation requirement rather than
+an assumption that performance improvements must occur.
+
+All hypotheses are subject to empirical testing.
+
+---
+
+## 4. Research Framework
+
+The study compares three primary information sets.
+
+| Model | Information Set | Purpose |
+|-------|-----------------|---------|
+| A | Accounting Fundamentals | Establish accounting-based baseline |
+| B | Accounting + Market Indicators | Measure incremental value of market information |
+| C | Accounting + Market Indicators + Merton DD | Measure incremental value of structural credit risk |
+
+The comparisons are:
+
+**Model B vs. Model A**
+
+Measures the incremental predictive value of conventional market indicators.
+
+**Model C vs. Model B**
+
+Measures the incremental predictive value of Merton Distance to Default
+after accounting for conventional market indicators.
+
+To isolate information-set effects, models should initially be compared
+using the same estimation method and the same eligible observations.
+
+Machine-learning comparisons will be conducted separately.
+
+---
+
+## 5. Prediction Target
+
+### Target Variable
+
+The primary target is whether a company files for bankruptcy
+within 12 months after a specified prediction date.
+
+For firm i at prediction date t:
+
+Y(i,t) = 1
+
+if the firm files for bankruptcy during the following 12 months.
+
+Otherwise:
+
+Y(i,t) = 0
+
+only when the firm has sufficient follow-up information to establish
+that no qualifying bankruptcy occurred during the prediction window.
+
+### Important Considerations
+
+- The event definition must be consistent across firms.
+- Prediction dates must precede bankruptcy filings.
+- Firms without sufficient follow-up cannot automatically be labeled 0.
+- Missing bankruptcy records must not automatically be interpreted
+  as evidence of nonbankruptcy.
+- Repeated observations from the same firm require appropriate
+  treatment during evaluation.
+
+The exact sample period and prediction frequency will be finalized
+after assessing data availability.
+
+---
+
+## 6. Data Sources
+
+### 6.1 Bankruptcy Events
+
+**LoPucki Bankruptcy Research Database**
+
+Used to identify bankruptcy events involving large public companies.
+
+Initial exploration identified:
+
+- 1,218 bankruptcy event records
+- 992 records with available CIK identifiers
+- 276 records with CIK identifiers during 2012–2022
+
+These are preliminary counts from the currently explored dataset,
+not the final modeling sample.
+
+**Limitation:**
+
+The LoPucki database does not cover every bankruptcy involving
+a publicly traded company.
+
+Consequently, absence from the database cannot independently
+establish nonbankruptcy status.
+
+A defensible event-labeling strategy and control sample are required
+before model estimation.
+
+### 6.2 Accounting Data
+
+**SEC EDGAR CompanyFacts API**
+
+Financial statement information will be collected from SEC filings.
+
+Potential accounting variables include:
+
+- Total Assets
+- Total Liabilities
+- Current Assets
+- Current Liabilities
+- Revenue
+- Net Income
+- Operating Cash Flow
+- Cash and Cash Equivalents
+- Shareholders' Equity
+
+Derived variables may include:
+
+- Leverage Ratio
+- Current Ratio
+- Return on Assets
+- Profitability Measures
+- Operating Cash Flow / Total Assets
+- Asset Growth
+
+Variable definitions will be documented and checked for consistency.
+
+### 6.3 Market Data
+
+Required market information may include:
+
+- Historical Stock Prices
+- Stock Returns
+- Equity Return Volatility
+- Market Capitalization
+- Shares Outstanding
+
+Potential sources include CRSP through WRDS or other historical
+market-data providers with adequate coverage.
+
+Market-data access and coverage have not yet been confirmed.
+
+Particular attention will be given to delisted firms and the risk
+of survivorship bias.
+
+---
+
+## 7. Point-in-Time Data Construction
+
+A central requirement is that every prediction uses only information
+available at the prediction date.
+
+SEC CompanyFacts records contain fields including:
+
+- `end`: Financial reporting period end
+- `filed`: Date the information was filed with the SEC
+- `val`: Reported financial value
+- `form`: SEC filing form
+
+For example:
+
+| Financial Period End | Filing Date | Prediction Date | Available? |
+|----------------------|-------------|-----------------|------------|
+| 2011-12-31 | 2012-03-12 | 2012-04-30 | Yes |
+| 2012-03-31 | 2012-05-15 | 2012-04-30 | No |
+
+The second observation cannot be used for a prediction made
+on April 30, 2012.
+
+### Data Construction Rules
+
+1. Define a prediction date.
+2. Identify filings available on or before that date.
+3. Select eligible accounting observations.
+4. Resolve duplicate facts and reporting-period inconsistencies.
+5. Calculate financial ratios.
+6. Align historical market information with the prediction date.
+7. Construct the forward-looking bankruptcy label.
+8. Verify that no future information enters the predictors.
+
+Filing amendments, reporting formats, and historical data coverage
+will require additional validation.
+
+---
+
+## 8. Merton Structural Credit Risk Model
+
+The Merton model interprets corporate equity as a contingent claim
+on the value of the firm's assets.
+
+Distance to Default is commonly expressed as:
+
+DD = [ln(V / D) + (mu_A - 0.5 * sigma_A^2) * T]
+     / [sigma_A * sqrt(T)]
 
 Where:
-$$d_1 = \frac{\ln(V_A / D) + (r + 0.5 \sigma_A^2) T}{\sigma_A \sqrt{T}}, \quad d_2 = d_1 - \sigma_A \sqrt{T}$$
 
-The **Distance to Default ($DD$)** and **Structural Probability of Default ($PD$)** are extracted as:
+- V: Estimated market value of firm assets
+- D: Default threshold
+- mu_A: Estimated expected asset return
+- sigma_A: Estimated asset volatility
+- T: Prediction horizon
 
-$$\text{Distance to Default } (DD) = d_2$$
+Equity value and equity volatility are used to estimate
+unobservable asset value and asset volatility.
 
-$$\text{Merton } PD = N(-d_2)$$
+### Implementation Requirements
 
----
+- Estimate asset value using an explicitly documented method.
+- Estimate asset volatility using observed equity information.
+- Define and justify the default threshold.
+- Specify the estimation window and prediction horizon.
+- Avoid using arbitrary or simulated values as actual firm estimates.
+- Distinguish structural default probabilities from observed
+  bankruptcy frequencies.
 
-### Key Performance & Empirical Results
-
-Addressing extreme class imbalance via cost-sensitive learning (`scale_pos_weight`) yielded significant performance gains in corporate distress detection, outperforming traditional baselines.
-
-| Model Architecture | Default Recall (Target=1) | Precision | ROC-AUC | Strategic & Practical Implications |
-| :--- | :---: | :---: | :---: | :--- |
-| **Altman Z-Score (Baseline)** | $12.5\%$ | $0.21$ | $0.6210$ | High false negative rate; rigid linear cutoff fails under non-linear stress |
-| **Random Forest** | $18.2\%$ | $0.68$ | $0.9541$ | Severe minority-class underfitting due to unweighted bagging |
-| **LightGBM Classifier** | **$50.0\%$** | $0.50$ | **$0.9514$** | **Optimal balance** between Precision and Recall for general credit screening |
-| **XGBoost Classifier** | **$70.0\%$** | $0.44$ | **$0.9468$** | **Maximum Distress Sensitivity**; ideal for risk-averse institutional screening |
-
-> **Key Finding:** Incorporating the structural Merton $DD$ feature into boosted tree architectures increased distress detection (Recall) from $18\%$ to **$70\%$**, effectively mitigating False Negative risk (undetected insolvency) in institutional portfolios.
-
----
-
-### Explainable AI (XAI) & Granular Entity Diagnostics
-
-To satisfy Basel regulatory frameworks, model predictions are decomposed using SHAP (SHapley Additive exPlanations) values to resolve global feature importance and local sample-level insolvency drivers.
-
-#### 1. Global Risk Drivers (SHAP Summary Analysis)
-* **Interest Rate Dynamics (`Continuous interest rate`):** Captures effective interest payment capacity. In interaction with debt ratios, higher effective rates signal debt-service sustainability, insulating against immediate distress.
-* **Capital Return (`Net Income / Total Assets - ROA`):** Inverse relationship with default probability; deteriorating ROA serves as the primary early-warning trigger for credit downgrades.
-* **Leverage Structure (`Total Debt / Net Worth`):** Strong positive SHAP contribution to default probability once leverage exceeds structural thresholds.
-
-#### 2. Local Case Study: Single-Entity Waterfall Diagnostic (Sample 54)
-
-* **Base Expected Value $E[f(x)]$:** $-6.29$ (Baseline Average Risk Score)
-* **Risk Factor 1 (`Continuous interest rate after tax`):** $+1.69$ (Primary Stress Factor)
-* **Risk Factor 2 (`Interest-bearing debt interest rate`):** $+1.54$ (Debt Burden Pressure)
-* **Risk Factor 3 (`Total debt / Total net worth`):** $+1.00$ (Capital Deterioration)
-* **Risk Factor 4 (`Net Income to Total Assets`):** $+0.79$ (Profitability Decay)
-* **Other Features:** $+1.27$
-* **Final Predicted Risk Score $f(x)$:** $+2.814$ (High-Risk Insolvency Triggered)
+The precise DD implementation will be selected after reviewing
+the relevant literature and available market data.
 
 ---
 
-### Macro Stress-Testing & Portfolio Expected Loss ($EL$)
+## 9. Empirical Methodology
 
-To model systemic distress under macroeconomic shock regimes without encountering tree-based ratio distortion, the engine applies a **Logit-Based Score Stressing** methodology. Macro shocks are directly mapped to the model's log-odds space, ensuring robust and monotonic probability shifts.
+### 9.1 Baseline Models
 
-$$\text{Logit}(PD_{\text{Stressed}}) = \ln\left(\frac{PD}{1-PD}\right) + \Delta_{\text{Rate Shock}} + \Delta_{\text{Equity Shock}}$$
+The initial analysis will prioritize:
 
-#### 1. Stress Scenario Parameters
-* **Monetary Tightening (Interest Rate Shock):** $+200 \text{ bps}$ ($+2.0\%p$)
-* **Market Crash (Equity & Asset Shock):** $-30.0\%$ Drawdown
+- Logistic Regression
+- Accounting-based financial ratios
+- Conventional market indicators
 
-#### 2. Empirical Impact & Portfolio Capital Buffer Analysis
-* **Portfolio Exposure ($EAD$):** $13.64 \text{ Trillion KRW}$ ($1,364$ firms $\times$ $10\text{B KRW}$, assumed $LGD = 45\%$)
-* **High-Risk Entity Shift (Sample 54):** $PD$ increased from **$94.34\%$** to **$98.68\%$** ($+4.33\%p$)
-* **Average Portfolio Default Risk:** $PD_{\text{Avg}}$ escalated from **$4.07\%$** to **$7.22\%$** ($1.77\times$ increase)
-* **Baseline Expected Loss ($EL_{\text{Before}}$):** $250.03 \text{ Billion KRW}$
-* **Stressed Expected Loss ($EL_{\text{After}}$):** $443.13 \text{ Billion KRW}$
-* **Required Capital Buffer:** **$+193.10 \text{ Billion KRW}$ ($+77.2\%$ increase in loan loss provisions)**
+Additional models may include:
 
-> **Strategic Takeaway:** The stress-testing framework demonstrates that a $+200\text{bps}$ rate hike coupled with a $-30\%$ equity market drop mandates an additional **$193.10 \text{ Billion KRW}$ capital buffer** to absorb macroeconomic tail risk, directly informing institutional capital adequacy requirements under Basel III.
+- XGBoost
+- LightGBM
+
+Complex models will be added only after the baseline data pipeline
+and evaluation procedure have been validated.
+
+### 9.2 Model Comparisons
+
+The primary comparison is between information sets A, B, and C.
+
+The same estimation approach should first be applied to all three
+information sets.
+
+A secondary analysis may compare statistical and machine-learning
+methods using consistent input data.
+
+### 9.3 Temporal Validation
+
+Random splitting of firm-quarter observations can create
+misleading evaluation results.
+
+The study will prioritize chronological train/validation/test
+partitions and assess potential overlap in forward-looking
+label windows.
+
+Additional precautions will address:
+
+- Repeated observations from the same company
+- Overlapping prediction horizons
+- Data leakage
+- Class imbalance
+- Sample-selection bias
+- Survivorship bias
+
+### 9.4 Evaluation Metrics
+
+Primary metrics:
+
+- PR-AUC
+- ROC-AUC
+
+Additional evaluation:
+
+- Precision
+- Recall
+- Confusion Matrix
+- Brier Score
+- Probability Calibration
+
+Because bankruptcy is a relatively rare event, PR-AUC and
+the number of false alarms are particularly important.
+
+Performance differences should be assessed with appropriate
+uncertainty estimates.
+
+### 9.5 Model Interpretation
+
+Where feasible, SHAP may be used to examine model predictions.
+
+SHAP values describe contributions to model outputs.
+
+They do not establish causal relationships between financial
+variables and bankruptcy.
 
 ---
 
-### Tech Stack & Dependencies
+## 10. Expected Research Contributions
 
-* **Language & Core:** Python 3.11, NumPy, Pandas
-* **Structural Solver:** SciPy (`scipy.optimize.minimize`, `scipy.stats.norm`)
-* **Machine Learning:** XGBoost, LightGBM, Scikit-Learn
-* **Model Interpretability:** SHAP (SHapley Additive exPlanations)
-* **Visualization & Web App:** Matplotlib, Streamlit
+The project aims to:
+
+1. Evaluate the incremental predictive value of market indicators
+   beyond accounting fundamentals.
+
+2. Examine whether Merton DD provides additional information
+   beyond conventional market variables.
+
+3. Develop a point-in-time financial dataset suitable for
+   realistic bankruptcy prediction.
+
+4. Compare predictive performance under consistent,
+   out-of-sample evaluation procedures.
+
+5. Establish a reproducible financial-data analysis framework
+   that can support future corporate-event prediction research.
+
+These are intended contributions, not completed findings.
+
+The originality of the empirical contribution must be assessed
+against existing literature.
+
+---
+
+## 11. Preliminary Data Exploration
+
+Initial exploratory analysis has been conducted using
+A123 Systems, a company that filed for bankruptcy in 2012.
+
+### Total Assets
+
+| Reporting Date | Total Assets (USD) |
+|----------------|-------------------:|
+| 2011-12-31 | 625,902,000 |
+| 2012-03-31 | 513,661,000 |
+| 2012-06-30 | 494,965,000 |
+
+### Total Liabilities
+
+| Reporting Date | Total Liabilities (USD) |
+|----------------|------------------------:|
+| 2011-12-31 | 329,537,000 |
+| 2012-03-31 | 327,148,000 |
+| 2012-06-30 | 388,000,000 |
+
+### Preliminary Observation
+
+The liabilities-to-assets ratio increased from approximately
+52.6% to 78.4% across these reporting dates.
+
+This suggests deterioration in the company's balance-sheet position.
+
+However, a single bankrupt firm's financial history cannot establish
+the predictive performance of any model.
+
+The observations are exploratory and are not empirical evidence
+supporting the research hypotheses.
+
+---
+
+## 12. Repository Structure
+
+The intended repository organization is:
+
+Project_02_Credit_Risk_Modeling/
+│
+├── README.md
+│
+├── data/
+│   ├── raw/
+│   ├── interim/
+│   └── processed/
+│
+├── notebooks/
+│   ├── 01_Bankruptcy_Data_Exploration.ipynb
+│   ├── 02_Bankruptcy_Data_Exploration.ipynb
+│   ├── 03_Accounting_Data_Construction.ipynb
+│   ├── 04_Market_Data_Construction.ipynb
+│   ├── 05_Model_Comparison.ipynb
+│   └── 06_Results_and_Interpretation.ipynb
+│
+├── src/
+│   ├── data_collection.py
+│   ├── feature_engineering.py
+│   ├── merton_model.py
+│   ├── modeling.py
+│   └── evaluation.py
+│
+├── results/
+│   ├── figures/
+│   └── tables/
+│
+├── paper/
+│   └── working_paper.md
+│
+└── requirements.txt
+
+Note: This is the planned structure. Not all files exist yet.
+
+---
+
+## 13. Relationship to Project 03
+
+**Project 03: Predicting IPO Likelihood of Private Companies**
+
+Project 03 will investigate the probability that privately held
+companies pursue or complete an IPO within a defined future period.
+
+The projects share a methodological foundation:
+
+- Financial statement analysis
+- Firm-level panel data
+- Feature engineering
+- Point-in-time information alignment
+- Event prediction
+- Machine learning
+- Probability calibration
+- Model interpretation
+
+However, the two projects have different prediction targets.
+
+Project 02 focuses on corporate bankruptcy.
+
+Project 03 focuses on IPO events among private companies.
+
+The data-processing and evaluation framework may be reused,
+but model parameters, target definitions, and validation procedures
+must be developed for the new application.
+
+---
+
+## 14. Limitations
+
+Potential limitations include:
+
+- Incomplete bankruptcy-event coverage
+- Selection bias in bankruptcy databases
+- Difficulty constructing representative nonbankrupt controls
+- Limited historical market-data access
+- Missing or inconsistent SEC accounting tags
+- Differences between default and legal bankruptcy
+- Uncertainty in Merton model assumptions
+- Survivorship and look-ahead bias
+- Low bankruptcy-event frequency
+- Limited generalizability across industries and periods
+
+These limitations will be evaluated and reported explicitly.
+
+---
+
+## 15. Key References
+
+Altman, E. I. (1968).
+Financial Ratios, Discriminant Analysis and the Prediction
+of Corporate Bankruptcy.
+The Journal of Finance.
+
+Merton, R. C. (1974).
+On the Pricing of Corporate Debt:
+The Risk Structure of Interest Rates.
+The Journal of Finance.
+
+Shumway, T. (2001).
+Forecasting Bankruptcy More Accurately:
+A Simple Hazard Model.
+The Journal of Business.
+
+Bharath, S. T., & Shumway, T. (2008).
+Forecasting Default with the Merton Distance to Default Model.
+The Review of Financial Studies.
+
+Campbell, J. Y., Hilscher, J., & Szilagyi, J. (2008).
+In Search of Distress Risk.
+The Journal of Finance.
+
+---
+
+## 16. Research Status
+
+**Current Stage: Research Design and Data Exploration**
+
+Completed:
+
+- Preliminary exploration of the LoPucki bankruptcy database
+- Initial SEC CompanyFacts API testing
+- Exploratory financial statement analysis of A123 Systems
+- Identification of filing-date alignment requirements
+- Definition of primary research questions and hypotheses
+
+Not yet completed:
+
+- Final research sample construction
+- Representative nonbankrupt control selection
+- Historical market-data integration
+- Merton DD estimation using validated inputs
+- Out-of-sample model comparisons
+- Final empirical findings
+- Working-paper draft
+
+No final research conclusions are claimed at this stage.
