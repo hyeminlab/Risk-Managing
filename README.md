@@ -429,8 +429,6 @@ supporting the research hypotheses.
 
 ## 12. Repository Structure
 
-The intended repository organization is:
-
 Project_02_Credit_Risk_Modeling/
 │
 ├── README.md
@@ -463,9 +461,6 @@ Project_02_Credit_Risk_Modeling/
 │   └── working_paper.md
 │
 └── requirements.txt
-
-Note: This is the planned structure. Not all files exist yet.
-
 ---
 
 ## 13. Relationship to Project 03
