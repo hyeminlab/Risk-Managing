@@ -427,43 +427,7 @@ supporting the research hypotheses.
 
 ---
 
-## 12. Repository Structure
-
-Project_02_Credit_Risk_Modeling/
-│
-├── README.md
-│
-├── data/
-│   ├── raw/
-│   ├── interim/
-│   └── processed/
-│
-├── notebooks/
-│   ├── 01_Bankruptcy_Data_Exploration.ipynb
-│   ├── 02_Bankruptcy_Data_Exploration.ipynb
-│   ├── 03_Accounting_Data_Construction.ipynb
-│   ├── 04_Market_Data_Construction.ipynb
-│   ├── 05_Model_Comparison.ipynb
-│   └── 06_Results_and_Interpretation.ipynb
-│
-├── src/
-│   ├── data_collection.py
-│   ├── feature_engineering.py
-│   ├── merton_model.py
-│   ├── modeling.py
-│   └── evaluation.py
-│
-├── results/
-│   ├── figures/
-│   └── tables/
-│
-├── paper/
-│   └── working_paper.md
-│
-└── requirements.txt
----
-
-## 13. Relationship to Project 03
+## 12. Relationship to Project 03
 
 **Project 03: Predicting IPO Likelihood of Private Companies**
 
@@ -493,7 +457,7 @@ must be developed for the new application.
 
 ---
 
-## 14. Limitations
+## 13. Limitations
 
 Potential limitations include:
 
@@ -512,7 +476,7 @@ These limitations will be evaluated and reported explicitly.
 
 ---
 
-## 15. Key References
+## 14. Key References
 
 Altman, E. I. (1968).
 Financial Ratios, Discriminant Analysis and the Prediction
@@ -539,7 +503,7 @@ The Journal of Finance.
 
 ---
 
-## 16. Research Status
+## 15. Research Status
 
 **Current Stage: Research Design and Data Exploration**
 
