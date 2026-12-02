@@ -2,7 +2,7 @@
 ## The Incremental Value of Market-Based Risk Indicators
 
 **Status:** Research in Progress  
-**Research Period:** October 2026  
+**Research Period:** August 2026 - Present
 **Target Deliverable:** Reproducible Empirical Analysis & Working Paper  
 **Researcher:** Hyemin Park
 
